@@ -1,12 +1,916 @@
-<html>
+
+<!DOCTYPE html>
+<html lang="fr">
 <head>
-  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="THERMO-DATA : analyse territoriale des passoires thermiques, de la pauvreté et de la rigueur climatique.">
+
+    <title>THERMO-DATA | Analyse territoriale</title>
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- D3.js v7 -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 </head>
 
-  <body>
-    <h1>
-      Hi Aurore & Arthur
-    </h1>
-  </body>
+<body>
 
+<div class="app-shell">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-house-chimney-window"></i>
+                <span class="brand-leaf">
+                    <i class="fa-solid fa-leaf"></i>
+                </span>
+            </div>
+
+            <div class="brand-name">
+                <strong>THERMO</strong>
+                <strong>DATA</strong>
+                <small>Analyse territoriale</small>
+            </div>
+
+            <button class="sidebar-close" id="sidebarClose"
+                    aria-label="Fermer le menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-section-label">ESPACE D'ANALYSE</div>
+
+        <nav class="navigation" aria-label="Navigation principale">
+
+            <button class="nav-link active" data-page="overview">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Vue d'ensemble</span>
+            </button>
+
+            <button class="nav-link" data-page="social">
+                <i class="fa-solid fa-chart-scatter"></i>
+                <span>Analyse sociale</span>
+            </button>
+
+            <button class="nav-link" data-page="map">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Cartographie</span>
+            </button>
+
+            <button class="nav-link" data-page="regulation">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>Réglementation</span>
+            </button>
+
+            <button class="nav-link" data-page="simulator">
+                <i class="fa-solid fa-sliders"></i>
+                <span>Simulateur</span>
+                <span class="nav-tag">BETA</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-section-label">INFORMATIONS</div>
+
+            <button class="nav-link" data-page="about">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>À propos</span>
+            </button>
+
+            <button class="nav-link" data-page="sources">
+                <i class="fa-solid fa-database"></i>
+                <span>Sources des données</span>
+            </button>
+
+            <div class="sidebar-footer">
+                <div class="footer-france">
+                    <i class="fa-solid fa-earth-europe"></i>
+                </div>
+                <strong>France métropolitaine</strong>
+                <small>Projet universitaire · 2026</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Sidebar overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <button class="mobile-menu-button" id="mobileMenuButton"
+                    aria-label="Ouvrir le menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="breadcrumb">
+                <span>THERMO-DATA</span>
+                <i class="fa-solid fa-chevron-right"></i>
+                <strong id="breadcrumbCurrent">Vue d'ensemble</strong>
+            </div>
+
+            <div class="topbar-right">
+                <span class="data-status">
+                    <span class="status-dot"></span>
+                    Interface de démonstration
+                </span>
+
+                <button class="icon-button" title="Informations">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+            </div>
+
+        </header>
+
+        <div class="page-container">
+
+            <!-- ================= OVERVIEW PAGE ================= -->
+
+            <section class="page-section active" id="page-overview">
+
+                <div class="page-heading">
+
+                    <div>
+                        <div class="eyebrow">TABLEAU DE BORD NATIONAL</div>
+
+                        <h1>Passoires thermiques et revenus</h1>
+
+                        <p>
+                            Analyse territoriale de la précarité énergétique
+                            potentielle.
+                        </p>
+                    </div>
+
+                    <div class="header-filters">
+
+                        <div class="filter-box">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <select id="globalRegionFilter"
+                                    aria-label="Région">
+                                <option value="all">France métropolitaine</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-box">
+                            <i class="fa-solid fa-calendar"></i>
+                            <select id="globalYearFilter"
+                                    aria-label="Millésime">
+                                <option value="2026">2026</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- KPI CARDS -->
+
+                <div class="kpi-grid">
+
+                    <article class="kpi-card">
+                        <div class="kpi-icon blue">
+                            <i class="fa-solid fa-city"></i>
+                        </div>
+
+                        <div class="kpi-content">
+                            <span class="kpi-label">Communes analysées</span>
+                            <strong class="kpi-value" id="kpiCommunes">—</strong>
+                            <small>Selon les données disponibles</small>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-icon red">
+                            <i class="fa-solid fa-house-crack"></i>
+                        </div>
+
+                        <div class="kpi-content">
+                            <span class="kpi-label">Diagnostics F et G</span>
+                            <strong class="kpi-value" id="kpiFG">—</strong>
+                            <small>Part des diagnostics exploitables</small>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-icon green">
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+
+                        <div class="kpi-content">
+                            <span class="kpi-label">Taux de pauvreté</span>
+                            <strong class="kpi-value" id="kpiPoverty">—</strong>
+                            <small>Indicateur communal agrégé</small>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-icon orange">
+                            <i class="fa-solid fa-temperature-half"></i>
+                        </div>
+
+                        <div class="kpi-content">
+                            <span class="kpi-label">DJU moyens</span>
+                            <strong class="kpi-value" id="kpiDJU">—</strong>
+                            <small>Rigueur hivernale</small>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- MAIN CHARTS -->
+
+                <div class="dashboard-grid dashboard-grid-main">
+
+                    <article class="panel scatter-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>
+                                    <i class="fa-solid fa-chart-scatter"></i>
+                                    Pauvreté et passoires thermiques
+                                </h2>
+                                <p>
+                                    Relation entre pauvreté et part des
+                                    diagnostics F et G.
+                                </p>
+                            </div>
+
+                            <button class="panel-action"
+                                    title="Voir l'analyse sociale"
+                                    data-navigate="social">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </button>
+                        </div>
+
+                        <div class="chart-container" id="overviewScatter">
+                            <div class="empty-chart">
+                                <i class="fa-solid fa-chart-scatter"></i>
+                                <span>Visualisation en attente des données</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-footer">
+                            <span>
+                                <i class="legend-dot climate-high"></i>
+                                Rigueur climatique élevée
+                            </span>
+                            <span>
+                                <i class="legend-dot climate-medium"></i>
+                                Modérée
+                            </span>
+                            <span>
+                                <i class="legend-dot climate-low"></i>
+                                Faible
+                            </span>
+                        </div>
+
+                    </article>
+
+                    <article class="panel map-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>
+                                    <i class="fa-solid fa-map"></i>
+                                    Répartition territoriale
+                                </h2>
+                                <p>
+                                    Distribution des diagnostics F et G.
+                                </p>
+                            </div>
+
+                            <button class="panel-action"
+                                    title="Voir la carte"
+                                    data-navigate="map">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </button>
+                        </div>
+
+                        <div class="map-preview" id="overviewMap">
+                            <div class="empty-chart">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <span>Carte en attente du GeoJSON</span>
+                            </div>
+                        </div>
+
+                        <div class="map-legend">
+                            <span><i class="legend-dot energy-a"></i> Faible</span>
+                            <span><i class="legend-dot energy-b"></i> Modérée</span>
+                            <span><i class="legend-dot energy-c"></i> Élevée</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- SECONDARY CHARTS -->
+
+                <div class="dashboard-grid dashboard-grid-bottom">
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>
+                                    <i class="fa-solid fa-border-all"></i>
+                                    Pauvreté × rigueur climatique
+                                </h2>
+                                <p>
+                                    Part des diagnostics F et G selon les groupes.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container heatmap-container"
+                             id="overviewHeatmap">
+                            <div class="empty-chart">
+                                <i class="fa-solid fa-border-all"></i>
+                                <span>Heatmap en attente des données</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                    Échéances réglementaires
+                                </h2>
+                                <p>
+                                    Classes énergétiques concernées.
+                                </p>
+                            </div>
+
+                            <button class="panel-action"
+                                    data-navigate="regulation">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </button>
+                        </div>
+
+                        <div class="regulation-summary">
+
+                            <div class="deadline-item">
+                                <span class="deadline-color g"></span>
+                                <div>
+                                    <strong>Classe G</strong>
+                                    <small>Depuis le 1er janvier 2025</small>
+                                </div>
+                                <span class="deadline-year">2025</span>
+                            </div>
+
+                            <div class="deadline-item">
+                                <span class="deadline-color f"></span>
+                                <div>
+                                    <strong>Classe F</strong>
+                                    <small>À partir du 1er janvier 2028</small>
+                                </div>
+                                <span class="deadline-year">2028</span>
+                            </div>
+
+                            <div class="deadline-item">
+                                <span class="deadline-color e"></span>
+                                <div>
+                                    <strong>Classe E</strong>
+                                    <small>À partir du 1er janvier 2034</small>
+                                </div>
+                                <span class="deadline-year">2034</span>
+                            </div>
+
+                        </div>
+
+                        <div class="info-note">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Indicateurs d'exposition potentielle,
+                            pas un décompte des logements effectivement interdits.
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- ================= SOCIAL ANALYSIS ================= -->
+
+            <section class="page-section" id="page-social">
+
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow">ANALYSE STATISTIQUE</div>
+                        <h1>Analyse sociale et énergétique</h1>
+                        <p>
+                            Explorer les relations entre pauvreté,
+                            performance énergétique et climat.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="filter-toolbar">
+                    <label>
+                        Département
+                        <select id="socialDepartmentFilter">
+                            <option value="all">Tous les départements</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Rigueur climatique
+                        <select id="socialClimateFilter">
+                            <option value="all">Toutes les classes</option>
+                            <option value="low">Faible</option>
+                            <option value="medium">Modérée</option>
+                            <option value="high">Élevée</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Quintile de pauvreté
+                        <select id="socialQuintileFilter">
+                            <option value="all">Tous les quintiles</option>
+                            <option value="1">Quintile 1</option>
+                            <option value="2">Quintile 2</option>
+                            <option value="3">Quintile 3</option>
+                            <option value="4">Quintile 4</option>
+                            <option value="5">Quintile 5</option>
+                        </select>
+                    </label>
+
+                    <button class="button button-secondary" id="resetSocialFilters">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        Réinitialiser
+                    </button>
+                </div>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Pauvreté et part des logements F et G</h2>
+                            <p>Chaque point représente une commune.</p>
+                        </div>
+                    </div>
+                    <div class="large-chart" id="socialScatter">
+                        <div class="empty-chart">
+                            Visualisation en attente des données
+                        </div>
+                    </div>
+                </article>
+
+                <div class="dashboard-grid dashboard-grid-bottom">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Analyse croisée</h2>
+                                <p>Pauvreté et DJU.</p>
+                            </div>
+                        </div>
+                        <div class="chart-container" id="socialHeatmap">
+                            <div class="empty-chart">Heatmap en attente des données</div>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Profil de la commune sélectionnée</h2>
+                                <p id="selectedCommuneName">Aucune commune sélectionnée</p>
+                            </div>
+                        </div>
+                        <div id="communeProfile" class="commune-profile">
+                            <div class="empty-chart">
+                                Sélectionnez un point du graphique pour afficher son profil.
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+            </section>
+
+            <!-- ================= MAP PAGE ================= -->
+
+            <section class="page-section" id="page-map">
+
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow">EXPLORATION GÉOGRAPHIQUE</div>
+                        <h1>Cartographie territoriale</h1>
+                        <p>
+                            Localiser et comparer les indicateurs
+                            à l'échelle communale.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="filter-toolbar">
+                    <label>
+                        Indicateur
+                        <select id="mapIndicator">
+                            <option value="fg_share">Part des diagnostics F-G</option>
+                            <option value="poverty_rate">Taux de pauvreté</option>
+                            <option value="dju">Rigueur climatique (DJU)</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Département
+                        <select id="mapDepartmentFilter">
+                            <option value="all">Toute la France</option>
+                        </select>
+                    </label>
+                </div>
+
+                <article class="panel full-map-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Carte des communes</h2>
+                            <p id="mapIndicatorDescription">
+                                Part des diagnostics classés F et G.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="full-map" id="mainMap">
+                        <div class="empty-chart">
+                            <i class="fa-solid fa-map"></i>
+                            <span>La carte sera affichée après chargement du GeoJSON.</span>
+                        </div>
+                    </div>
+
+                    <div id="mapTooltip" class="map-tooltip" hidden></div>
+                </article>
+
+            </section>
+
+            <!-- ================= REGULATION PAGE ================= -->
+
+            <section class="page-section" id="page-regulation">
+
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow">RÉGLEMENTATION ÉNERGÉTIQUE</div>
+                        <h1>Échéances réglementaires</h1>
+                        <p>
+                            Explorer l'exposition potentielle des territoires
+                            aux échéances liées au DPE.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="regulation-cards">
+
+                    <article class="deadline-card deadline-g">
+                        <span class="deadline-letter">G</span>
+                        <div>
+                            <span>Depuis</span>
+                            <strong>2025</strong>
+                            <small>Classe G</small>
+                        </div>
+                    </article>
+
+                    <article class="deadline-card deadline-f">
+                        <span class="deadline-letter">F</span>
+                        <div>
+                            <span>À partir de</span>
+                            <strong>2028</strong>
+                            <small>Classe F</small>
+                        </div>
+                    </article>
+
+                    <article class="deadline-card deadline-e">
+                        <span class="deadline-letter">E</span>
+                        <div>
+                            <span>À partir de</span>
+                            <strong>2034</strong>
+                            <small>Classe E</small>
+                        </div>
+                    </article>
+
+                </div>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Répartition des classes énergétiques</h2>
+                            <p>Comparaison territoriale des classes E, F et G.</p>
+                        </div>
+                    </div>
+
+                    <div class="large-chart" id="regulationChart">
+                        <div class="empty-chart">
+                            Graphique réglementaire en attente des données.
+                        </div>
+                    </div>
+                </article>
+
+                <div class="info-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    L'indicateur d'exposition potentielle ne permet pas
+                    d'identifier individuellement les logements effectivement
+                    concernés par une interdiction de location.
+                </div>
+
+            </section>
+
+            <!-- ================= SIMULATOR PAGE ================= -->
+
+            <section class="page-section" id="page-simulator">
+
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow">SCÉNARIOS PÉDAGOGIQUES</div>
+                        <h1>Simulateur de rénovation</h1>
+                        <p>
+                            Explorer l'effet théorique de scénarios
+                            de rénovation énergétique.
+                        </p>
+                    </div>
+                    <span class="beta-label">VERSION EXPÉRIMENTALE</span>
+                </div>
+
+                <div class="simulator-layout">
+
+                    <article class="panel simulator-controls">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Paramètres du scénario</h2>
+                                <p>Modifiez les hypothèses de rénovation.</p>
+                            </div>
+                        </div>
+
+                        <label class="simulator-label" for="renovationRate">
+                            Part des logements G rénovés
+                            <strong id="renovationRateValue">20 %</strong>
+                        </label>
+
+                        <input type="range"
+                               id="renovationRate"
+                               min="0"
+                               max="100"
+                               value="20"
+                               step="5">
+
+                        <label class="simulator-label" for="renovationTarget">
+                            Classe cible théorique
+                        </label>
+
+                        <select id="renovationTarget">
+                            <option value="f">Classe F</option>
+                            <option value="e">Classe E</option>
+                            <option value="d">Classe D</option>
+                        </select>
+
+                        <button class="button button-primary button-full"
+                                id="runSimulation">
+                            <i class="fa-solid fa-calculator"></i>
+                            Calculer le scénario
+                        </button>
+
+                        <button class="button button-secondary button-full"
+                                id="resetSimulation">
+                            Réinitialiser
+                        </button>
+                    </article>
+
+                    <article class="panel simulator-results">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Résultats théoriques</h2>
+                                <p>Évolution estimée selon vos hypothèses.</p>
+                            </div>
+                        </div>
+
+                        <div id="simulationResults">
+                            <div class="simulation-placeholder">
+                                <i class="fa-solid fa-chart-line"></i>
+                                <p>
+                                    Configurez votre scénario puis lancez
+                                    la simulation.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="info-note">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Simulation pédagogique simplifiée. Elle ne prédit pas
+                    la classe DPE réelle après des travaux.
+                </div>
+
+            </section>
+
+            <!-- ================= ABOUT PAGE ================= -->
+
+            <section class="page-section" id="page-about">
+
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow">LE PROJET</div>
+                        <h1>À propos de THERMO-DATA</h1>
+                        <p>Comprendre les disparités territoriales de la précarité énergétique potentielle.</p>
+                    </div>
+                </div>
+
+                <article class="panel text-panel">
+                    <h2>Notre objectif</h2>
+                    <p>
+                        THERMO-DATA est un projet de visualisation de données
+                        consacré aux relations entre performance énergétique
+                        des logements diagnostiqués, pauvreté, parc locatif
+                        et rigueur climatique.
+                    </p>
+                    <p>
+                        Le projet croise des données DPE, des indicateurs
+                        socio-économiques de l'INSEE et des données
+                        météorologiques afin de proposer une exploration
+                        territoriale à l'échelle communale.
+                    </p>
+                    <p>
+                        Les résultats sont des indicateurs agrégés.
+                        Ils ne permettent pas de tirer des conclusions
+                        individuelles ou causales.
+                    </p>
+                </article>
+
+            </section>
+
+            <!-- ================= SOURCES PAGE ================= -->
+
+            <section class="page-section" id="page-sources">
+
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow">TRANSPARENCE</div>
+                        <h1>Sources des données</h1>
+                        <p>Origine et documentation des jeux de données.</p>
+                    </div>
+                </div>
+
+                <article class="panel text-panel">
+                    <h2>Sources principales</h2>
+
+                    <ul class="source-list">
+                        <li>
+                            <strong>DPE communal 2026</strong>
+                            <a href="https://www.data.gouv.fr/"
+                               target="_blank" rel="noopener">
+                                data.gouv.fr
+                            </a>
+                        </li>
+                        <li>
+                            <strong>INSEE Filosofi 2023</strong>
+                            <a href="https://www.insee.fr/"
+                               target="_blank" rel="noopener">
+                                insee.fr
+                            </a>
+                        </li>
+                        <li>
+                            <strong>INSEE Recensement 2023</strong>
+                            <a href="https://www.insee.fr/"
+                               target="_blank" rel="noopener">
+                                insee.fr
+                            </a>
+                        </li>
+                        <li>
+                            <strong>Données météorologiques</strong>
+                            <a href="https://open-meteo.com/"
+                               target="_blank" rel="noopener">
+                                Open-Meteo
+                            </a>
+                        </li>
+                        <li>
+                            <strong>Contours communaux</strong>
+                            <a href="https://github.com/gregoiredavid/france-geojson"
+                               target="_blank" rel="noopener">
+                                France GeoJSON
+                            </a>
+                        </li>
+                    </ul>
+                </article>
+
+            </section>
+
+            <!-- ================= FOOTER ================= -->
+
+            <footer class="main-footer">
+                <span>THERMO-DATA · Master 2 · Université Claude Bernard Lyon 1</span>
+                <span>Projet de visualisation de données · 2026</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Navigation logic for the first frontend stage -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const navLinks = document.querySelectorAll(".nav-link[data-page]");
+    const pages = document.querySelectorAll(".page-section");
+    const breadcrumb = document.getElementById("breadcrumbCurrent");
+
+    const titles = {
+        overview: "Vue d'ensemble",
+        social: "Analyse sociale",
+        map: "Cartographie",
+        regulation: "Réglementation",
+        simulator: "Simulateur",
+        about: "À propos",
+        sources: "Sources des données"
+    };
+
+    function showPage(pageName) {
+
+        pages.forEach(page => {
+            page.classList.toggle(
+                "active",
+                page.id === `page-${pageName}`
+            );
+        });
+
+        navLinks.forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.dataset.page === pageName
+            );
+        });
+
+        breadcrumb.textContent = titles[pageName] || "THERMO-DATA";
+
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("sidebarOverlay").classList.remove("visible");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        document.dispatchEvent(
+            new CustomEvent("thermo:pagechange", {
+                detail: { page: pageName }
+            })
+        );
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            showPage(link.dataset.page);
+        });
+    });
+
+    document.querySelectorAll("[data-navigate]").forEach(button => {
+        button.addEventListener("click", () => {
+            showPage(button.dataset.navigate);
+        });
+    });
+
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+
+    document.getElementById("mobileMenuButton").addEventListener("click", () => {
+        sidebar.classList.add("open");
+        overlay.classList.add("visible");
+    });
+
+    document.getElementById("sidebarClose").addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("visible");
+    });
+
+    overlay.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("visible");
+    });
+
+});
+</script>
+
+</body>
 </html>

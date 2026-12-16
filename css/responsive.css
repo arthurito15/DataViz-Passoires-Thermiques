@@ -1,0 +1,287 @@
+
+/* =========================================================
+   THERMO-DATA — RESPONSIVE DESIGN
+   ========================================================= */
+
+/* LARGE TABLETS AND SMALL LAPTOPS */
+
+@media (max-width: 1250px) {
+
+    :root {
+        --sidebar-width: 220px;
+    }
+
+    .page-container {
+        padding: 25px 22px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid-main {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .kpi-card {
+        padding: 16px;
+    }
+
+}
+
+/* TABLETS */
+
+@media (max-width: 950px) {
+
+    :root {
+        --sidebar-width: 230px;
+    }
+
+    .dashboard-grid-main,
+    .dashboard-grid-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .simulator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-filters {
+        width: 100%;
+    }
+
+    .filter-box {
+        flex: 1;
+    }
+
+    .filter-box select {
+        width: 100%;
+        max-width: none;
+    }
+
+    .regulation-cards {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 700px) {
+
+    :root {
+        --sidebar-width: 260px;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.28s ease;
+        width: var(--sidebar-width);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-close {
+        display: block;
+    }
+
+    .sidebar-overlay.visible {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(12, 24, 45, 0.48);
+        z-index: 90;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .mobile-menu-button {
+        display: block;
+        font-size: 18px;
+        margin-right: 13px;
+    }
+
+    .topbar {
+        height: 58px;
+        padding: 0 17px;
+    }
+
+    .breadcrumb {
+        flex: 1;
+        gap: 7px;
+        font-size: 10px;
+    }
+
+    .topbar-right {
+        gap: 10px;
+    }
+
+    .data-status {
+        font-size: 0;
+        gap: 0;
+    }
+
+    .data-status .status-dot {
+        height: 9px;
+        width: 9px;
+    }
+
+    .page-container {
+        padding: 23px 14px;
+    }
+
+    .page-heading {
+        margin-bottom: 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .page-heading p {
+        font-size: 12px;
+    }
+
+    .header-filters {
+        flex-direction: column;
+    }
+
+    .filter-box {
+        width: 100%;
+        height: 42px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .kpi-card {
+        padding: 13px 10px;
+        gap: 9px;
+    }
+
+    .kpi-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 16px;
+    }
+
+    .kpi-label {
+        font-size: 9px;
+    }
+
+    .kpi-value {
+        font-size: 19px;
+    }
+
+    .kpi-content small {
+        font-size: 8px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .panel-header h2 {
+        font-size: 12px;
+    }
+
+    .panel-header p {
+        font-size: 9px;
+    }
+
+    .chart-container {
+        min-height: 230px;
+    }
+
+    .large-chart {
+        min-height: 320px;
+    }
+
+    .full-map {
+        min-height: 380px;
+    }
+
+    .chart-footer,
+    .map-legend {
+        gap: 9px;
+        font-size: 9px;
+    }
+
+    .filter-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filter-toolbar label {
+        width: 100%;
+    }
+
+    .filter-toolbar .button {
+        width: 100%;
+    }
+
+    .regulation-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .deadline-card {
+        padding: 16px;
+    }
+
+    .simulator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .main-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 9px;
+    }
+
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 400px) {
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-card {
+        padding: 14px;
+    }
+
+    .kpi-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+
+    .breadcrumb span {
+        display: none;
+    }
+
+    .breadcrumb i {
+        display: none;
+    }
+
+    .topbar {
+        padding: 0 12px;
+    }
+
+}

@@ -1,4 +1,3 @@
-# Document de cadrage — THERMO-DATA
 
 ## Cartographie et analyse de la précarité énergétique en France
 
