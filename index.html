@@ -23,9 +23,11 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/charts.css">
 
     <!-- D3.js v7 -->
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 </head>
 
 <body>
@@ -793,17 +795,10 @@
                             </a>
                         </li>
                         <li>
-                            <strong>INSEE Recensement 2023</strong>
-                            <a href="https://www.insee.fr/"
+                            <strong>Rigueur climatique (DJU 17 °C, SDES)</strong>
+                            <a href="https://www.statistiques.developpement-durable.gouv.fr/indice-de-rigueur-degres-jours-unifies-aux-niveaux-national-regional-et-departemental"
                                target="_blank" rel="noopener">
-                                insee.fr
-                            </a>
-                        </li>
-                        <li>
-                            <strong>Données météorologiques</strong>
-                            <a href="https://open-meteo.com/"
-                               target="_blank" rel="noopener">
-                                Open-Meteo
+                                statistiques.developpement-durable.gouv.fr
                             </a>
                         </li>
                         <li>
@@ -911,6 +906,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 </script>
+
+<script type="module" src="js/main.js"></script>
 
 </body>
 </html>

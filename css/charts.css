@@ -1,0 +1,44 @@
+/* THERMO-DATA : styles ajoutés pour les visualisations D3 (complète style.css) */
+.map-overlay-legend { position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,.94); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; font-size: 10px; color: var(--text-secondary); width: 190px; box-shadow: var(--shadow); }
+.map-overlay-legend strong { color: var(--text); display: block; margin-bottom: 6px; }
+.map-overlay-legend .grad { height: 8px; border-radius: 4px; }
+.map-overlay-legend .ticks { display: flex; justify-content: space-between; margin: 4px 0 7px; }
+.map-overlay-legend .nodata { display: flex; align-items: center; gap: 6px; }
+.map-overlay-legend .nodata i { width: 12px; height: 9px; background: #dfe4ee; border-radius: 2px; }
+.map-zoom-controls { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.map-zoom-controls button { width: 30px; height: 30px; border: 1px solid var(--border); background: #fff; border-radius: 7px; color: var(--navy); font-size: 15px; box-shadow: var(--shadow); }
+.map-zoom-controls button:hover { background: var(--blue-light); }
+.map-fiche { position: absolute; right: 52px; top: 12px; width: 290px; max-height: calc(100% - 24px); overflow: auto; background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 14px; box-shadow: var(--shadow-hover); font-size: 11px; }
+.fiche-close { position: absolute; right: 8px; top: 4px; border: 0; background: none; font-size: 20px; color: var(--text-muted); }
+.map-fiche .button { margin-top: 10px; }
+.profile-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; padding-right: 18px; }
+.profile-head strong { font-size: 15px; color: var(--navy); }
+.profile-head span { color: var(--text-secondary); font-size: 11px; }
+.profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 9px; margin-bottom: 10px; }
+.profile-grid div { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; }
+.profile-grid span { font-size: 10px; color: var(--text-secondary); }
+.profile-grid strong { font-size: 13px; color: var(--navy); }
+.profile-note { font-size: 11px; color: var(--text-secondary); margin: 8px 0; line-height: 1.5; }
+.profile-warn { background: var(--orange-light); color: #8a5a00; border-radius: 8px; padding: 7px 10px; font-size: 11px; margin-bottom: 9px; }
+.dpe-bar { display: flex; height: 16px; border-radius: 5px; overflow: hidden; margin-top: 8px; }
+.dpe-bar span { display: block; min-width: 1px; }
+.dpe-bar-legend { display: flex; gap: 10px; margin-top: 5px; font-size: 10px; color: var(--text-secondary); }
+.dpe-bar-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
+.stats-footer { align-items: flex-start; }
+.stats-note { flex-basis: 100%; color: var(--text-muted); line-height: 1.5; }
+.inline-select { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-secondary); }
+.inline-select select { border: 1px solid var(--border); border-radius: 7px; padding: 5px 8px; background: #fff; }
+#regTimeline { margin-bottom: 8px; }
+#regTimeline svg, #simChart svg { display: block; width: 100%; height: auto; }
+.sim-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.sim-kpis div { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 9px; padding: 11px 13px; display: flex; flex-direction: column; gap: 4px; }
+.sim-kpis span { font-size: 10px; color: var(--text-secondary); }
+.sim-kpis strong { font-size: 20px; color: var(--navy); }
+.sim-kpis strong.pos { color: var(--green); }
+.sim-notes { margin: 10px 0 0 18px; font-size: 11px; color: var(--text-secondary); line-height: 1.7; }
+.simulator-controls select { width: 100%; margin: 6px 0 14px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.error-banner { background: var(--red-light); color: #8a1f1f; }
+.map-tooltip { max-width: 300px; line-height: 1.5; }
+@media (max-width: 700px) { .map-fiche { position: static; width: auto; margin: 10px; } .sim-kpis { grid-template-columns: 1fr; } }
+
+.map-fiche .profile-grid { grid-template-columns: 1fr 1fr; }

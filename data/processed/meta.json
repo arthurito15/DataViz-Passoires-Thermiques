@@ -1,0 +1,21 @@
+{
+  "communes": 34778,
+  "fiables_30dpe": 21649,
+  "avec_pauvrete": 5211,
+  "avec_revenu": 30751,
+  "avec_repartition_AG": 5389,
+  "analyse_sociale": 5211,
+  "spearman_pauvrete_fg": -0.047,
+  "spearman_revenu_fg": -0.203,
+  "seuil_dpe": 30,
+  "dju_seuils": [
+    1668,
+    2038
+  ],
+  "pov_bornes": [
+    7.0,
+    10.0,
+    13.0,
+    18.0
+  ]
+}
